@@ -85,7 +85,7 @@ const spreads = {
 const external = 'target="_blank" rel="noopener noreferrer"';
 const viewer = document.querySelector('#viewer');
 let active, slide, frame;
-function imagePath(photo){return 'assets/'+photo+'.jpg'}
+function imagePath(photo){return photo+'.jpg'}
 function menuRows(category){
   return spreads[active].groups[category].map(([name,note,price])=>`<li><div><h3>${name}</h3><span>${note}</span></div><b>${price==='На Авито'?`<a href="${avito}" ${external}>На Авито ↗</a>`:price}</b></li>`).join('');
 }
