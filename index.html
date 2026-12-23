@@ -1,6 +1,18 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f2e9"><title>Aura Coffee — Малоярославец</title><link rel="stylesheet" href="style.css?v=6"><script defer src="app.js?v=6"></script></head>
-<body><header><div class="mast wrap"><a class="brand" href="#coffee" aria-label="AURA — на главную"><span aria-hidden="true">✳</span> aura</a><div class="switch" role="tablist" aria-label="Направления AURA"><button data-tab="coffee" role="tab"><i data-icon="cup"></i>Coffee</button><button data-tab="lounge" role="tab"><i data-icon="smoke"></i>Lounge</button><button data-tab="mobile" role="tab"><i data-icon="mobile"></i>Mobile</button></div><a class="city" href="#contacts"><i data-icon="pin"></i> Малоярославец</a></div></header>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f2e9"><title>Aura Coffee — Малоярославец</title><link rel="stylesheet" href="style.css?v=7"><script defer src="app.js?v=7"></script></head>
+<body><header><div class="mast wrap"><a class="brand" href="#coffee" aria-label="AURA — на главную"><span aria-hidden="true">✳</span> aura</a><div class="switch" role="tablist" aria-label="Направления AURA"><button data-tab="coffee" role="tab"><i data-icon="cup"></i>Coffee</button><button data-tab="lounge" role="tab"><i data-icon="smoke"></i>Lounge</button><button data-tab="mobile" role="tab"><i data-icon="mobile"></i>Mobile</button></div><div class="top-actions"><a class="city" href="#contacts"><i data-icon="pin"></i> Малоярославец</a>
+  <button id="nav-toggle" aria-label="Открыть навигацию" aria-expanded="false" aria-controls="sections">
+    <span></span><span></span><span></span>
+  </button>
+</div></div>
+<nav id="sections" class="wrap" aria-label="Разделы страницы" hidden>
+  <a href="#menu">Меню</a>
+  <a href="#photos">Галерея</a>
+  <a href="#about">О месте</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#contacts">Контакты</a>
+</nav>
+</header>
 <main class="wrap"><div id="panel" role="tabpanel"></div></main>
 <footer><div class="wrap foot"><a class="brand" href="#coffee">aura</a><p>Экосистема AURA • Малоярославец, ул. Ленина, 2 / 2А / 2Б</p><div class="foot-tabs"><a href="#coffee">Coffee</a><a href="#lounge">Lounge</a><a href="#mobile">Mobile</a></div></div></footer>
 <dialog id="viewer" aria-label="Просмотр фотографий"><div class="viewer-toolbar"><span id="viewer-index"></span><button aria-label="Закрыть галерею" id="close">Закрыть ×</button></div><img id="viewer-photo" alt=""><div class="viewer-foot"><button aria-label="Предыдущий кадр" data-next="-1">←</button><p aria-live="polite" id="caption"></p><button aria-label="Следующий кадр" data-next="1">→</button></div></dialog></body></html>

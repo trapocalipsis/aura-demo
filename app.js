@@ -271,7 +271,36 @@ const mobileSign = `
       <path d="M335 18v41M385 40v38M385 24v1M400 18v60M415 65l37-14a19 19 0 1 0-1 18"/>
     </g>
   </svg>`;
+const navToggle = document.querySelector('#nav-toggle');
+const sections = document.querySelector('#sections');
+
+function setNavigation(open) {
+  sections.hidden = !open;
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Закрыть навигацию' : 'Открыть навигацию');
+}
+
+navToggle.addEventListener('click', () => setNavigation(sections.hidden));
+document.addEventListener('click', event => {
+  if (!sections.hidden && !navToggle.contains(event.target) && !sections.contains(event.target)) {
+    setNavigation(false);
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !sections.hidden) {
+    setNavigation(false);
+    navToggle.focus();
+  }
+});
+document.addEventListener('focusin', event => {
+  if (!sections.hidden && !sections.contains(event.target) && event.target !== navToggle) {
+    setNavigation(false);
+  }
+});
+
 function show(key){
+  setNavigation(false);
+  sections.querySelector('a').textContent = spreads[key].link;
   active=key;slide=0;
   const d=venues[key], s=spreads[key];
   const number=d.phone.replace(/\D/g,'');
@@ -293,10 +322,10 @@ function show(key){
     <h1>${key === 'mobile' ? mobileSign : `Aura <em>${d.name}</em>`}</h1><p class="lead">${d.lead}</p>
     <div class="actions"><a class="btn primary" href="tel:+${number}">${icon('phone')}${d.cta}</a><a class="under" href="${key==='mobile'?avito:'#menu'}" ${key==='mobile'?external:''}>${key==='mobile'?'Каталог на Авито ↗':'Смотреть меню ↓'}</a></div>
     <a class="rating" href="${reviews}" ${external}><span class="star">★</span> <b>${d.rating}</b><span>Яндекс Карты · ${d.votes}</span></a>
+    ${schedule}
     </div><div class="album" aria-label="Фотографии Aura ${d.name}"><figure class="print main-print"><button data-open="0" aria-label="Увеличить фотографию"><img id="cover" src="${imagePath(s.shots[0][0])}" alt="${s.shots[0][1]}"></button><figcaption><span id="cover-caption">${s.shots[0][1]}</span><span id="cover-count">1 / ${s.shots.length}</span></figcaption></figure>
     <button class="print inset-print" data-open="1" aria-label="Увеличить фото — ${s.shots[1][1]}"><img src="${imagePath(s.shots[1][0])}" alt="${s.shots[1][1]}"></button>
     <div class="album-controls"><button data-step="-1" aria-label="Предыдущее фото">←</button><button data-step="1" aria-label="Следующее фото">→</button></div></div></section>
-    <nav class="contents" aria-label="На этой странице"><div><a href="#menu">${s.link}</a><a href="#photos">Галерея</a><a href="#about">О месте</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></div>${schedule}</nav>
     <section class="menu section" id="menu"><div class="menu-head"><h2>${s.title}</h2><div class="categories" aria-label="Категории">${groups.map((c,i)=>`<button data-category="${c}" aria-pressed="${!i}">${c}</button>`).join('')}</div></div><div class="menu-sheet"><ul id="rows" aria-live="polite">${menuRows(groups[0])}</ul>${s.note ? `<p class="note">${s.note}</p>` : ''}</div></section>
     <section class="section photos" id="photos"><h2>Фотогалерея</h2><div class="contact-sheet">${s.shots.map(([photo,caption],i)=>`<figure><button data-open="${i}" aria-label="Увеличить — ${caption}"><img loading="lazy" src="${imagePath(photo)}" alt="${caption}"></button><figcaption>${caption}</figcaption></figure>`).join('')}</div></section>
     <section class="section about" id="about"><h2>${d.section} <em>Aura ${d.name}</em></h2><div class="notes">${d.cards.map(([,title,copy])=>`<article><h3>${title}</h3><p>${copy}</p></article>`).join('')}</div></section>
@@ -377,6 +406,7 @@ viewer.addEventListener('keydown',e=>{
 });
 document.querySelectorAll('.foot-tabs a,.brand').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();switchTo(a.hash.slice(1));}));
 function restore(){
+  setNavigation(false);
   const [key,section]=location.hash.slice(1).split('/');
   if(Object.hasOwn(venues,key)){if(active!==key)show(key);if(section)document.getElementById(section)?.scrollIntoView();else window.scrollTo(0,0);}
   else if(!active || !key)show('coffee');
@@ -384,8 +414,13 @@ function restore(){
 document.addEventListener('click',e=>{
   const link=e.target.closest('a[href^="#"]');
   if(!link||!['menu','photos','about','contacts','reviews'].includes(link.hash.slice(1)))return;
-  e.preventDefault();location.hash=active+'/'+link.hash.slice(1);
-  document.getElementById(link.hash.slice(1)).scrollIntoView();
+  e.preventDefault();
+  const target = document.getElementById(link.hash.slice(1));
+  setNavigation(false);
+  location.hash = active + '/' + target.id;
+  target.tabIndex = -1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView();
 });
 window.addEventListener('hashchange',restore);restore();
 
