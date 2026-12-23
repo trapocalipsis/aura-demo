@@ -4,7 +4,7 @@ const venues = {
     rating:'5.0', votes:'170 оценок', id:'164661747081', street:'2', phone:'+7 930 877-44-44',
     cta:'Забронировать столик', section:'Внутри', photos:['coffee-drink','coffee-cup','coffee-hall'],
     cards:[
-      ['cup','Авторский кофе','Капучино за 150–220 ₽, любимые сиропы и альтернативное молоко. В чашке или с собой.','coffee-cup'],
+      ['cup','Авторский кофе','Капучино от 220 ₽, любимые сиропы и альтернативное молоко. В чашке или с собой.','coffee-cup'],
       ['food','Кухня и десерты','Завтраки, боулы с креветкой и свежие тарты к любимому кофе.','coffee-dessert'],
       ['chair','Пространство для встреч','Зал для работы и больших компаний. В тёплый день выбирай столик на летнике.','coffee-hall']
     ]
@@ -57,16 +57,141 @@ const spreads = {
       ['coffee-hall','Зал кофейни'],['coffee-iced','Напитки на вынос'],
       ['coffee-drink','Холодный напиток'],['coffee-donut','Пончик к кофе'],['coffee-counter','Стойка AURA'],['coffee-sandwich','Сэндвич и кофе']
     ],
-    title:'Меню кофейни', link:'Меню', note:'Демонстрационное меню. Цены ориентировочные, наличие уточняйте в кофейне.',
-    groups:{
-      'Кофе':[['Капучино','Эспрессо и молочная пена','150–220 ₽'],['Латте','Мягкий молочный кофе','от 190 ₽'],['Американо','Эспрессо с горячей водой','от 140 ₽']],
-      'Кухня':[['Боул с креветкой','Сытный обед','от 490 ₽'],['Сэндвич','К завтраку или с собой','от 250 ₽']],
-      'Десерты':[['Тарт с гранатом','Песочная основа и крем','от 260 ₽'],['Пончик','К чашке кофе','от 140 ₽']]
+    title: 'Меню кофейни', link: 'Меню',
+    groups: {
+      'Кофе': {
+        'Классика': [
+          ['Двойной эспрессо', 'S', '170'],
+          ['Американо', 'S/M/L', '170/190/210']
+        ],
+        'Кофе с молоком': [
+          ['Капучино', 'S/M', '220/240/260'],
+          ['Латте', 'S/M/L', '220/240/260'],
+          ['Флэт уайт', 'S/M', '250/290'],
+          ['Раф кофе', 'M/L', '270/290'],
+          ['Гляссе', 'M/L', '260/290']
+        ]
+      },
+      'Фирменный кофе': {
+        'Фирменные напитки': [
+          ['Карамельный капучино', 'M/L', '270/290', 'Обычная или солёная карамель'],
+          ['Сырный раф', 'M/L', '290/310'],
+          ['Латте «Баунти»', 'M/L', '290/310'],
+          ['Лавандовый раф', 'M/L', '290/310'],
+          ['Арахисовый раф', 'M/L', '300/320'],
+          ['Мокко', 'M/L', '280/300'],
+          ['Раф «Птичье молоко»', 'M/L', '290/310'],
+          ['Раф «Бананза»', 'M/L', '290/310'],
+          ['Латте «Пряный ром»', 'M/L', '290/310'],
+          ['Раф «Фисташковый чизкейк»', 'M/L', '290/310']
+        ]
+      },
+      'Холодный кофе': {
+        'Холодные кофейные напитки': [
+          ['Айс-латте', 'L', '250'],
+          ['Айс-AURA в шоколадном стакане', 'L', '350'],
+          ['Айс-урбеч миндаль', 'L', '380'],
+          ['Айс-урбеч арахис', 'L', '380'],
+          ['Protein Solo Gym', 'L', '280'],
+          ['Бамбл на апельсиновом фреше', 'L', '380'],
+          ['Вишнёвый бамбл', 'L', '260'],
+          ['Эспрессо-тоник', 'L', '280']
+        ]
+      },
+      'Матча, чай и какао': {
+        'Матча': [
+          ['Матча латте', 'S/M/L', '250/270/290'],
+          ['Айс матча латте', 'L', '280'],
+          ['Матча тоник', 'L', '270'],
+          ['Матча лимонад', 'L', '300']
+        ],
+        'Чай и какао': [
+          ['Какао', 'S/M/L', '210/220/230', 'Маршмеллоу по желанию'],
+          ['Крупнолистовой чай', 'M/L', '170/190', 'Ассам, эрл грей, молочный улун, жасминовый, сенча, тигуань-инь']
+        ],
+        'Айс ти': [
+          ['Малиновый холодный чай', 'L', '270'],
+          ['Облепиховый холодный чай', 'L', '270']
+        ]
+      },
+      'Фреши и лимонады': {
+        'Фреши и лимонады': [
+          ['Апельсиновый фреш', 'L', '350'],
+          ['Цитрусовый лимонад', 'L', '300'],
+          ['Мохито', 'L', '300'],
+          ['Клубничный мохито', 'L', '300'],
+          ['Голубая лагуна', 'L', '300'],
+          ['Лимонад манго-маракуйя', 'L', '300']
+        ],
+        'Смузи': [
+          ['Малина и банан', 'L', '300'],
+          ['Клубника и банан', 'L', '300'],
+          ['Черника и банан', 'L', '300']
+        ]
+      },
+      'Милкшейки и бабл ти': {
+        'Милкшейки': [
+          ['Ванильный', 'M/L', '300/350'],
+          ['Клубничный', 'M/L', '320/370'],
+          ['Банановый', 'M/L', '320/370'],
+          ['Черничный', 'M/L', '330/380'],
+          ['Oreo', 'M/L', '330/380']
+        ],
+        'Бабл ти': [
+          ['Персик-вишня', 'L', '300'],
+          ['Маракуйя-апельсин', 'L', '300'],
+          ['Двойной виноград', 'L', '300']
+        ]
+      },
+      'Добавки': {
+        'К напиткам': [
+          ['Сироп', 'M/L', '+40/50'],
+          ['Лимон или мята', '', '+60'],
+          ['Урбеч', '', '+70'],
+          ['Дополнительный шот эспрессо', '', '+50']
+        ]
+      },
+      'Завтраки и боулы': {
+        'Завтраки': [
+          ['Английский завтрак', '', '350'],
+          ['Дагестанский завтрак', '', '370'],
+          ['Сырники', '', '270'],
+          ['Венские вафли', '', '310']
+        ],
+        'Диетические блюда': [
+          ['Боул с курицей', '', '350'],
+          ['Боул с креветкой', '', '450'],
+          ['Салат «Цезарь»', '', '370']
+        ]
+      },
+      'Роллы': {
+        'Горячие роллы': [
+          ['Цезарь с курицей', '', '380'],
+          ['Цезарь с креветкой', '', '420'],
+          ['Цезарь запечённый', '', '450'],
+          ['Горячий шик', '', '480'],
+          ['Темпура с угрём', '', '390']
+        ],
+        'Роллы': [
+          ['Филадельфия', '', '420'],
+          ['Филадельфия с огурцом', '', '400'],
+          ['Канада', '', '380'],
+          ['Ойси', '', '480']
+        ]
+      },
+      'Закуски': {
+        'Закуски': [
+          ['Картофель фри', '120 г', '150'],
+          ['Картошка по-деревенски', '120 г', '180'],
+          ['Наггетсы', '150 г', '270'],
+          ['Креветки в кляре', '5 шт.', '370']
+        ]
+      }
     }
   },
   lounge:{
     shots:[['lounge-hall','Вечер в общем зале'],['lounge-tea','Чай к столу'],['lounge-hookah','Кальян на столе'],['lounge-vip','Кабинка с PlayStation'],['lounge-corner','Место для компании'],['lounge-cup','Чай в синем свете'],['lounge-table','Столик в кабинке'],['lounge-games','Игровая зона']],
-    title:'Карта Lounge',link:'Меню',note:'Демонстрационная карта. Цены ориентировочные, условия бронирования уточняйте по телефону.',
+    title:'Карта Lounge',link:'Меню',
     groups:{
       'Кальяны':[['Классическая чаша','Вкус и крепость выбираете с мастером','от 1 200 ₽'],['Авторский микс','Сочетание вкусов на выбор мастера','от 1 500 ₽']],
       'Бар':[['Чай в чайнике','На компанию','от 350 ₽'],['Кофе','К чаше или отдельно','от 150 ₽']],
@@ -119,9 +244,33 @@ const external = 'target="_blank" rel="noopener noreferrer"';
 const viewer = document.querySelector('#viewer');
 let active, slide, frame;
 function imagePath(photo){return photo+'.jpg'}
+function coffeeRows(category) {
+  return Object.entries(spreads.coffee.groups[category]).map(([title, items]) => {
+    const rows = items.map(([name, size, price, detail]) => `
+      <li class="dish">
+        <div><h4>${name}</h4>${detail ? `<small>${detail}</small>` : ''}</div>
+        <span>${size}</span>
+        <b>${price.replaceAll('/', ' / ')} ₽</b>
+      </li>`).join('');
+    return `<li class="course"><h3>${title}</h3><ul>${rows}</ul></li>`;
+  }).join('');
+}
 function menuRows(category){
+  if (active === 'coffee') return coffeeRows(category);
   return spreads[active].groups[category].map(([name,note,price])=>`<li><div><h3>${name}</h3><span>${note}</span></div><b>${price==='На Авито'?`<a href="${avito}" ${external}>На Авито ↗</a>`:price}</b></li>`).join('');
 }
+const mobileSign = `
+  <svg class="mobile-sign" viewBox="0 0 472 112" role="img" aria-label="Aura Mobile" fill="none">
+    <g stroke="#4950ae" stroke-width="2.6" opacity=".8">
+      ${[0,6,12,18].map(y => `<path transform="translate(0 ${y})" d="M5 19C90 20 53 89 144 87S206 4 277 5S323 71 461 48"/>`).join('')}
+    </g>
+    <g stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 78V36a20 20 0 0 1 40 0v42M8 49h40M63 40v21a17 17 0 0 0 34 0V40M111 78V57q0-17 18-17"/>
+      <circle cx="153" cy="59" r="19"/><path d="M172 40v38M203 78l14-59 24 59 24-59 14 59"/>
+      <circle cx="306" cy="59" r="19"/><circle cx="354" cy="59" r="19"/>
+      <path d="M335 18v41M385 40v38M385 24v1M400 18v60M415 65l37-14a19 19 0 1 0-1 18"/>
+    </g>
+  </svg>`;
 function show(key){
   active=key;slide=0;
   const d=venues[key], s=spreads[key];
@@ -141,14 +290,14 @@ function show(key){
   panel.setAttribute('aria-labelledby','tab-'+key);
   panel.innerHTML=`<section class="hero"><div class="intro">
     <div class="location"><span class="rule"></span>ул. Ленина, ${d.street} <span> / </span> ${d.type}</div>
-    <h1>Aura <em>${d.name}</em></h1><p class="lead">${d.lead}</p>
+    <h1>${key === 'mobile' ? mobileSign : `Aura <em>${d.name}</em>`}</h1><p class="lead">${d.lead}</p>
     <div class="actions"><a class="btn primary" href="tel:+${number}">${icon('phone')}${d.cta}</a><a class="under" href="${key==='mobile'?avito:'#menu'}" ${key==='mobile'?external:''}>${key==='mobile'?'Каталог на Авито ↗':'Смотреть меню ↓'}</a></div>
     <a class="rating" href="${reviews}" ${external}><span class="star">★</span> <b>${d.rating}</b><span>Яндекс Карты · ${d.votes}</span></a>
     </div><div class="album" aria-label="Фотографии Aura ${d.name}"><figure class="print main-print"><button data-open="0" aria-label="Увеличить фотографию"><img id="cover" src="${imagePath(s.shots[0][0])}" alt="${s.shots[0][1]}"></button><figcaption><span id="cover-caption">${s.shots[0][1]}</span><span id="cover-count">1 / ${s.shots.length}</span></figcaption></figure>
     <button class="print inset-print" data-open="1" aria-label="Увеличить фото — ${s.shots[1][1]}"><img src="${imagePath(s.shots[1][0])}" alt="${s.shots[1][1]}"></button>
     <div class="album-controls"><button data-step="-1" aria-label="Предыдущее фото">←</button><button data-step="1" aria-label="Следующее фото">→</button></div></div></section>
     <nav class="contents" aria-label="На этой странице"><div><a href="#menu">${s.link}</a><a href="#photos">Галерея</a><a href="#about">О месте</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></div>${schedule}</nav>
-    <section class="menu section" id="menu"><div class="menu-head"><h2>${s.title}</h2><div class="categories" aria-label="Категории">${groups.map((c,i)=>`<button data-category="${c}" aria-pressed="${!i}">${c}</button>`).join('')}</div></div><div class="menu-sheet"><ul id="rows" aria-live="polite">${menuRows(groups[0])}</ul><p class="note">${s.note}</p></div></section>
+    <section class="menu section" id="menu"><div class="menu-head"><h2>${s.title}</h2><div class="categories" aria-label="Категории">${groups.map((c,i)=>`<button data-category="${c}" aria-pressed="${!i}">${c}</button>`).join('')}</div></div><div class="menu-sheet"><ul id="rows" aria-live="polite">${menuRows(groups[0])}</ul>${s.note ? `<p class="note">${s.note}</p>` : ''}</div></section>
     <section class="section photos" id="photos"><h2>Фотогалерея</h2><div class="contact-sheet">${s.shots.map(([photo,caption],i)=>`<figure><button data-open="${i}" aria-label="Увеличить — ${caption}"><img loading="lazy" src="${imagePath(photo)}" alt="${caption}"></button><figcaption>${caption}</figcaption></figure>`).join('')}</div></section>
     <section class="section about" id="about"><h2>${d.section} <em>Aura ${d.name}</em></h2><div class="notes">${d.cards.map(([,title,copy])=>`<article><h3>${title}</h3><p>${copy}</p></article>`).join('')}</div></section>
     <section class="section reviews" id="reviews"><h2>Отзывы</h2><div><blockquote>«${d.quote.replace(/\.$/,'')}»</blockquote><a href="https://${d.source}.clients.site/" ${external}>${d.author} · отзыв гостя ↗</a><p><a class="under" href="${reviews}" ${external}>Все отзывы на Яндекс Картах ↗</a></p><details><summary>Посмотреть отзывы здесь</summary></details></div></section>
