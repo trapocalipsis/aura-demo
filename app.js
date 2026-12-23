@@ -315,8 +315,6 @@ function show(key){
       <iframe class="location-map" loading="lazy" allowfullscreen title="Aura ${d.name} на Яндекс Картах" src="${mapUrl}"></iframe>
       <div class="social">
         <a href="https://yandex.ru/maps/org/${d.id}/" ${external}>Открыть в Яндекс Картах ↗</a>
-        <a href="https://wa.me/${number}" ${external}>WhatsApp ↗</a>
-        <a href="https://t.me/+${number}" ${external}>Telegram ↗</a>
       </div>
     </section>`;
   updateHours();
