@@ -129,7 +129,7 @@ function show(key){
   const reviews='https://yandex.ru/maps/org/'+d.id+'/reviews/';
   const {coordinates: [lon,lat], vk} = locations[key];
   const route = `https://yandex.ru/maps/?mode=routes&rtext=~${lat},${lon}`;
-  const mapUrl = `https://yandex.ru/map-widget/v1/?ll=${lon}%2C${lat}&z=17&mode=search&oid=${d.id}&ol=biz`;
+  const mapUrl = `https://yandex.ru/map-widget/v1/?ll=${lon}%2C${lat}&z=17&pt=${lon},${lat},pm2rdm`;
   const groups=Object.keys(s.groups);
   document.body.className=key;
   document.title='Aura '+d.name+' — Малоярославец';
