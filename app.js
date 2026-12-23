@@ -1,7 +1,7 @@
 const venues = {
   coffee: {
     source:'aura-coffee', author:'Вероника', quote:'Милая кофейня в центре города с вкусным кофе и приятной девушкой-бариста.', name:'Coffee', type:'Кофейня и кухня', lead:'Твой любимый кофе и кухня в центре Малоярославца.',
-    rating:'5.0', votes:'170 оценок', id:'164661747081', street:'2', until:'22:00', phone:'+7 930 877-44-44',
+    rating:'5.0', votes:'170 оценок', id:'164661747081', street:'2', phone:'+7 930 877-44-44',
     cta:'Забронировать столик', section:'Внутри', photos:['coffee-drink','coffee-cup','coffee-hall'],
     cards:[
       ['cup','Авторский кофе','Капучино за 150–220 ₽, любимые сиропы и альтернативное молоко. В чашке или с собой.','coffee-cup'],
@@ -11,7 +11,7 @@ const venues = {
   },
   lounge: {
     source:'aura-lounge-ulitsa-lenina', author:'Мария', quote:'Классное место для релакса! Есть отдельные кабинки с приставками,можно погонять в плойку и покурить вкусный насыщенный кальян!', name:'Lounge',type:'Кальянная · 18+',lead:'Дымный релакс, PlayStation и уютная атмосфера.',
-    rating:'4.9',votes:'100+ оценок',id:'232929000092',street:'2Б',until:'02:00',phone:'+7 919 035-49-68',
+    rating:'4.9',votes:'100+ оценок',id:'232929000092',street:'2Б',phone:'+7 919 035-49-68',
     cta:'Забронировать кабинку',section:'Внутри',photos:['lounge-hall','lounge-vip','lounge-tea'],
     cards:[
       ['smoke','Кальян по вкусу','Мастер подберёт табак, крепость и сочетание ароматов.','lounge-hookah'],
@@ -21,7 +21,7 @@ const venues = {
   },
   mobile: {
     source:'aura-mobile', author:'Яна Милитан', quote:'Обращалась в Aura Mobile с ремонтом телефона — всё сделали быстро, аккуратно и качественно.', name:'Mobile',type:'Сервис и комиссионка',lead:'Экспресс-ремонт смартфонов и проверенная техника с гарантией.',
-    rating:'5.0',votes:'5.0 на Авито',id:'141985035123',street:'2А',until:'20:00',phone:'+7 920 097-40-05',
+    rating:'5.0',votes:'5.0 на Авито',id:'141985035123',street:'2А',phone:'+7 920 097-40-05',
     cta:'Записаться на ремонт',section:'Услуги',photos:['mobile-store','mobile-phones','mobile-counter'],
     cards:[
       ['mobile','Экспресс-ремонт','Замена экрана и аккумулятора от 15–25 минут при наличии детали. Face ID от 3 000 ₽, разблокировка от 1 000 ₽.','mobile-repair'],
@@ -55,7 +55,7 @@ const spreads = {
     shots: [
       ['coffee-cup','Кофе с собой'],['coffee-dessert','Десерт у кофейной стойки'],
       ['coffee-hall','Зал кофейни'],['coffee-iced','Напитки на вынос'],
-      ['coffee-drink','Холодный напиток'],['coffee-donut','Пончик к кофе'],['coffee-counter','Стойка AURA']
+      ['coffee-drink','Холодный напиток'],['coffee-donut','Пончик к кофе'],['coffee-counter','Стойка AURA'],['coffee-sandwich','Сэндвич и кофе']
     ],
     title:'Меню кофейни', link:'Меню', note:'Демонстрационное меню. Цены ориентировочные, наличие уточняйте в кофейне.',
     groups:{
@@ -65,7 +65,7 @@ const spreads = {
     }
   },
   lounge:{
-    shots:[['lounge-hall','Вечер в общем зале'],['lounge-tea','Чай к столу'],['lounge-hookah','Кальян на столе'],['lounge-vip','Кабинка с PlayStation'],['lounge-corner','Место для компании'],['lounge-cup','Чай в синем свете']],
+    shots:[['lounge-hall','Вечер в общем зале'],['lounge-tea','Чай к столу'],['lounge-hookah','Кальян на столе'],['lounge-vip','Кабинка с PlayStation'],['lounge-corner','Место для компании'],['lounge-cup','Чай в синем свете'],['lounge-table','Столик в кабинке'],['lounge-games','Игровая зона']],
     title:'Карта Lounge',link:'Меню',note:'Демонстрационная карта. Цены ориентировочные, условия бронирования уточняйте по телефону.',
     groups:{
       'Кальяны':[['Классическая чаша','Вкус и крепость выбираете с мастером','от 1 200 ₽'],['Авторский микс','Сочетание вкусов на выбор мастера','от 1 500 ₽']],
@@ -74,7 +74,7 @@ const spreads = {
     }
   },
   mobile:{
-    shots:[['mobile-store','Торговый зал'],['mobile-phones','Смартфоны на витрине'],['mobile-facade','Вход с улицы Ленина'],['mobile-shelf','Техника и аксессуары'],['mobile-repair','Стойка сервиса'],['mobile-counter','Витрины магазина']],
+    shots:[['mobile-store','Торговый зал'],['mobile-phones','Смартфоны на витрине'],['mobile-facade','Вход с улицы Ленина'],['mobile-shelf','Техника и аксессуары'],['mobile-repair','Стойка сервиса'],['mobile-counter','Витрины магазина'],['mobile-window','Телефоны в продаже'],['mobile-street','Вид с улицы']],
     title:'Прайс-лист',link:'Прайс-лист',note:'Итоговая стоимость ремонта зависит от модели и детали. Цену выкупа назовём после осмотра.',
     groups:{
       'Ремонт':[['Восстановление Face ID','Для совместимых моделей iPhone','от 3 000 ₽'],['Разблокировка','Стоимость зависит от модели','от 1 000 ₽'],['Замена дисплея или АКБ','Работа и запчасть','По запросу'],['Ремонт ПК и ноутбуков','После диагностики','По запросу']],
@@ -82,6 +82,39 @@ const spreads = {
     }
   }
 };
+const locations = {
+  coffee: {
+    coordinates: [36.462752, 55.011453], vk: 'aura__coffee',
+    hours: ['08:30–22:00','08:30–22:00','08:30–22:00','08:30–22:00','08:30–22:00','09:30–22:00','09:30–22:00']
+  },
+  lounge: {
+    coordinates: [36.462806, 55.011402], vk: 'aura_loungee',
+    hours: ['15:00–02:00','15:00–02:00','15:00–02:00','15:00–02:00','15:00–04:00','15:00–04:00','15:00–02:00']
+  },
+  mobile: {
+    coordinates: [36.463203, 55.011368], vk: 'auramobile',
+    hours: Array(7).fill('09:00–19:00')
+  }
+};
+const weekdays = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const localDay = new Intl.DateTimeFormat('ru-RU', {timeZone:'Europe/Moscow', weekday:'long'});
+
+function updateHours() {
+  const today = weekdays.findIndex(day => day.toLowerCase() === localDay.format(new Date()).toLowerCase());
+  const hours = locations[active].hours;
+  for (const schedule of panel.querySelectorAll('.hours')) {
+    if (schedule.dataset.today === String(today)) continue;
+    schedule.dataset.today = today;
+    schedule.querySelector('summary').innerHTML = icon('clock') + 'Сегодня ' + hours[today];
+    schedule.querySelector('ul').innerHTML = weekdays.map((day, i) =>
+      `<li ${i === today ? 'aria-current="date"' : ''}><span>${day}</span><span>${hours[i]}</span></li>`
+    ).join('');
+  }
+}
+const schedule = '<details class="hours"><summary></summary><ul aria-label="График работы"></ul></details>';
+document.addEventListener('visibilitychange', updateHours);
+setInterval(updateHours, 60000);
+
 const external = 'target="_blank" rel="noopener noreferrer"';
 const viewer = document.querySelector('#viewer');
 let active, slide, frame;
@@ -94,7 +127,9 @@ function show(key){
   const d=venues[key], s=spreads[key];
   const number=d.phone.replace(/\D/g,'');
   const reviews='https://yandex.ru/maps/org/'+d.id+'/reviews/';
-  const route='https://yandex.ru/maps/?rtext=~'+encodeURIComponent('Малоярославец, улица Ленина, '+d.street);
+  const {coordinates: [lon,lat], vk} = locations[key];
+  const route = `https://yandex.ru/maps/?mode=routes&rtext=~${lat},${lon}`;
+  const mapUrl = `https://yandex.ru/map-widget/v1/?ll=${lon}%2C${lat}&z=17&mode=search&oid=${d.id}&ol=biz`;
   const groups=Object.keys(s.groups);
   document.body.className=key;
   document.title='Aura '+d.name+' — Малоярославец';
@@ -112,13 +147,37 @@ function show(key){
     </div><div class="album" aria-label="Фотографии Aura ${d.name}"><figure class="print main-print"><button data-open="0" aria-label="Увеличить фотографию"><img id="cover" src="${imagePath(s.shots[0][0])}" alt="${s.shots[0][1]}"></button><figcaption><span id="cover-caption">${s.shots[0][1]}</span><span id="cover-count">1 / ${s.shots.length}</span></figcaption></figure>
     <button class="print inset-print" data-open="1" aria-label="Увеличить фото — ${s.shots[1][1]}"><img src="${imagePath(s.shots[1][0])}" alt="${s.shots[1][1]}"></button>
     <div class="album-controls"><button data-step="-1" aria-label="Предыдущее фото">←</button><button data-step="1" aria-label="Следующее фото">→</button></div></div></section>
-    <nav class="contents" aria-label="На этой странице"><div><a href="#menu">${s.link}</a><a href="#photos">Галерея</a><a href="#about">О месте</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></div><span>${icon('clock')} Ежедневно до ${d.until}</span></nav>
+    <nav class="contents" aria-label="На этой странице"><div><a href="#menu">${s.link}</a><a href="#photos">Галерея</a><a href="#about">О месте</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></div>${schedule}</nav>
     <section class="menu section" id="menu"><div class="menu-head"><h2>${s.title}</h2><div class="categories" aria-label="Категории">${groups.map((c,i)=>`<button data-category="${c}" aria-pressed="${!i}">${c}</button>`).join('')}</div></div><div class="menu-sheet"><ul id="rows" aria-live="polite">${menuRows(groups[0])}</ul><p class="note">${s.note}</p></div></section>
     <section class="section photos" id="photos"><h2>Фотогалерея</h2><div class="contact-sheet">${s.shots.map(([photo,caption],i)=>`<figure><button data-open="${i}" aria-label="Увеличить — ${caption}"><img loading="lazy" src="${imagePath(photo)}" alt="${caption}"></button><figcaption>${caption}</figcaption></figure>`).join('')}</div></section>
     <section class="section about" id="about"><h2>${d.section} <em>Aura ${d.name}</em></h2><div class="notes">${d.cards.map(([,title,copy])=>`<article><h3>${title}</h3><p>${copy}</p></article>`).join('')}</div></section>
     <section class="section reviews" id="reviews"><h2>Отзывы</h2><div><blockquote>«${d.quote.replace(/\.$/,'')}»</blockquote><a href="https://${d.source}.clients.site/" ${external}>${d.author} · отзыв гостя ↗</a><p><a class="under" href="${reviews}" ${external}>Все отзывы на Яндекс Картах ↗</a></p><details><summary>Посмотреть отзывы здесь</summary></details></div></section>
-    <section class="section contacts" id="contacts"><h2>Как нас найти</h2><div><h3>Малоярославец, ул. Ленина, ${d.street}</h3><p>Ежедневно до ${d.until}</p><a class="contact-phone" href="tel:+${number}">${d.phone}</a><div class="social"><a href="https://wa.me/${number}" ${external}>WhatsApp ↗</a><a href="https://t.me/+${number}" ${external}>Telegram ↗</a></div><a class="btn primary" href="${route}" ${external}>${icon('route')}Построить маршрут</a></div></section>`;
-  panel.querySelector('details').addEventListener('toggle', e=>{
+    <section class="section contacts" id="contacts">
+      <div class="directions">
+        <h2>Как добраться</h2>
+        <div><h3>Малоярославец, ул. Ленина, ${d.street}</h3>${schedule}</div>
+      </div>
+      <div class="map-actions">
+        <button class="reveal-phone" aria-label="Показать номер телефона">${icon('phone')} +7 ${d.phone.slice(3,6)} … Показать</button>
+        <a class="phone-link" href="tel:+${number}" hidden>${icon('phone')}${d.phone}</a>
+        <a href="${route}" ${external}>${icon('route')} Как доехать</a>
+        <a class="vk" aria-label="Aura ${d.name} ВКонтакте" href="https://vk.ru/${vk}" ${external}>VK</a>
+      </div>
+      <iframe class="location-map" loading="lazy" allowfullscreen title="Aura ${d.name} на Яндекс Картах" src="${mapUrl}"></iframe>
+      <div class="social">
+        <a href="https://yandex.ru/maps/org/${d.id}/" ${external}>Открыть в Яндекс Картах ↗</a>
+        <a href="https://wa.me/${number}" ${external}>WhatsApp ↗</a>
+        <a href="https://t.me/+${number}" ${external}>Telegram ↗</a>
+      </div>
+    </section>`;
+  updateHours();
+  panel.querySelector('.reveal-phone').addEventListener('click', event => {
+    event.currentTarget.hidden = true;
+    const link = panel.querySelector('.phone-link');
+    link.hidden = false;
+    link.focus();
+  });
+  panel.querySelector('#reviews details').addEventListener('toggle', e=>{
     if(e.currentTarget.open && !e.currentTarget.querySelector('iframe')) e.currentTarget.insertAdjacentHTML('beforeend',`<iframe title="Отзывы об Aura ${d.name}" src="https://yandex.ru/maps-reviews-widget/${d.id}?comments"></iframe>`);
   });
 }
