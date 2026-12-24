@@ -243,7 +243,7 @@ setInterval(updateHours, 60000);
 const external = 'target="_blank" rel="noopener noreferrer"';
 const viewer = document.querySelector('#viewer');
 let active, slide, frame;
-function imagePath(photo){return photo+'.jpg'}
+function imagePath(photo){return 'assets/'+photo+'.jpg'}
 function coffeeRows(category) {
   return Object.entries(spreads.coffee.groups[category]).map(([title, items]) => {
     const rows = items.map(([name, size, price, detail]) => `
@@ -423,4 +423,5 @@ document.addEventListener('click',e=>{
   target.scrollIntoView();
 });
 window.addEventListener('hashchange',restore);restore();
+
 
